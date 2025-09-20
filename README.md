@@ -2,14 +2,14 @@
 
 This project demonstrates a simple workflow for generating, serving, and emailing PDF invoices. It consists of two main components:
 
-1. **Flask API (`api.py`)**
-2. **Client Script (`hi.py`)**
+1. **Flask API (`invoice_api.py`)**
+2. **Client Script (`invoice_client.py`)**
 
 ---
 
 ## Features
 
-### Flask API (`api.py`)
+### Flask API (`invoice_api.py`)
 - **Endpoint**: `/api/invoice/pdf`
   - Responds to `GET` requests.
   - Generates a sample invoice PDF if it doesn't already exist.
@@ -17,7 +17,7 @@ This project demonstrates a simple workflow for generating, serving, and emailin
 - **PDF Generation**:
   - Uses the `reportlab` library to create a PDF with hardcoded invoice details (e.g., invoice ID, date, total amount, customer email).
 
-### Client Script (`hi.py`)
+### Client Script (`invoice_client.py`)
 - **Fetch PDF**:
   - Sends a `GET` request to the Flask API to fetch the invoice PDF.
 - **Extract Text**:
@@ -35,22 +35,22 @@ This project demonstrates a simple workflow for generating, serving, and emailin
 - Python 3.7+
 - Install the required Python packages:
   ```bash
-  pip install flask requests smtplib pdfplumber reportlab
+  pip install -r requirements.txt
   ```
 
 ### Running the Flask API
 1. Navigate to the project directory.
-2. Run the `api.py` file:
+2. Run the `invoice_api.py` file:
    ```bash
-   python api.py
+   python invoice_api.py
    ```
 3. The API will be available at `http://127.0.0.1:5000`.
 
 ### Running the Client Script
 1. Ensure the Flask API is running.
-2. Run the `hi.py` file:
+2. Run the `invoice_client.py` file:
    ```bash
-   python hi.py
+   python invoice_client.py
    ```
 3. The script will:
    - Fetch the invoice PDF from the API.
@@ -61,10 +61,10 @@ This project demonstrates a simple workflow for generating, serving, and emailin
 
 ## File Descriptions
 
-### `api.py`
+### `invoice_api.py`
 - Sets up a Flask API to generate and serve a sample invoice PDF.
 
-### `hi.py`
+### `invoice_client.py`
 - A client script that fetches the PDF from the API, extracts its data, and emails it to the customer.
 
 ---
@@ -89,7 +89,7 @@ Email sent successfully!
 ---
 
 ## Notes
-- Update the SMTP credentials in `hi.py` before running the email functionality.
+- Update the SMTP credentials in `invoice_client.py` before running the email functionality.
 - Ensure the `reportlab` and `pdfplumber` libraries are installed for PDF generation and extraction.
 
 ---
