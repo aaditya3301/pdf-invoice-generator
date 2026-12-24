@@ -14,10 +14,10 @@ def get_invoice_pdf():
         c.drawString(100, 750, "INVOICE ID: INV12345")
         c.drawString(100, 730, "DATE: 2025-03-23")
         c.drawString(100, 710, "TOTAL AMOUNT: $100.50")
-        c.drawString(100, 690, "CUSTOMER EMAIL: aadityasinghal77@gmail.com")
+        c.drawString(100, 690, "CUSTOMER EMAIL: demo@example.invalid")
         c.save()
     
     return send_file(SAMPLE_PDF, mimetype='application/pdf')    
 
 if __name__ == "__main__":
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=False, host='127.0.0.1', port=5000)
